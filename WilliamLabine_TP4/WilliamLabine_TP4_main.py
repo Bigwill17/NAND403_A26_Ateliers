@@ -14,14 +14,14 @@ import WilliamLabine_TP4_ui as ui
 import importlib
 importlib.reload(ui)
 
-#Fonction main ;)
+#Fonction main
 def main():
     global widget
     try:
         widget.close()
     except Exception:
         pass
-    widget = ui.BlenderModifiersInMayaUi()
+    widget = ui.ArrayMakerUi()
     widget.show()
 
 main()
