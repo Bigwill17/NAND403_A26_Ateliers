@@ -40,24 +40,31 @@ def select_array(type,
                  circle_start_x_rot, circle_end_x_rot, circle_start_y_rot, circle_end_y_rot, circle_start_z_rot, circle_end_z_rot,
                  circle_start_scale, circle_end_scale,
                  trans_random, rot_random, scale_random, seed,
+                 random_min_x_trans, random_max_x_trans, random_min_y_trans, random_max_y_trans, random_min_z_trans, random_max_z_trans,
+                 random_min_x_rot, random_max_x_rot, random_min_y_rot, random_max_y_rot, random_min_z_rot, random_max_z_rot,
+                 random_min_scale, random_max_scale,
                  created_shapes):
     if type == 0:
-        print("Array in line!")
         make_array_in_a_line(line_x_count, line_y_count, line_z_count,
                              line_x_offset, line_y_offset, line_z_offset,
                              line_start_x_trans, line_end_x_trans, line_start_y_trans, line_end_y_trans, line_start_z_trans, line_end_z_trans,
                              line_start_x_rot, line_end_x_rot, line_start_y_rot, line_end_y_rot, line_start_z_rot, line_end_z_rot,
                              line_start_scale, line_end_scale,
                              trans_random, rot_random, scale_random, seed,
+                             random_min_x_trans, random_max_x_trans, random_min_y_trans, random_max_y_trans, random_min_z_trans, random_max_z_trans,
+                             random_min_x_rot, random_max_x_rot, random_min_y_rot, random_max_y_rot, random_min_z_rot, random_max_z_rot,
+                             random_min_scale, random_max_scale,
                              created_shapes)
     elif type == 1:
-        print("Array in circle!")
         make_array_in_circle(circle_r_count, circle_y_count,
                              circle_center_distance, circle_r_offset, circle_y_offset,
                              circle_start_x_trans, circle_end_x_trans, circle_start_y_trans, circle_end_y_trans, circle_start_z_trans, circle_end_z_trans,
                              circle_start_x_rot, circle_end_x_rot, circle_start_y_rot, circle_end_y_rot, circle_start_z_rot, circle_end_z_rot,
                              circle_start_scale, circle_end_scale,
                              trans_random, rot_random, scale_random, seed,
+                             random_min_x_trans, random_max_x_trans, random_min_y_trans, random_max_y_trans, random_min_z_trans, random_max_z_trans,
+                             random_min_x_rot, random_max_x_rot, random_min_y_rot, random_max_y_rot, random_min_z_rot, random_max_z_rot,
+                             random_min_scale, random_max_scale,
                              created_shapes)
 
 def make_array_in_a_line(x_count, y_count, z_count,
@@ -66,6 +73,9 @@ def make_array_in_a_line(x_count, y_count, z_count,
                          start_x_rot, end_x_rot, start_y_rot, end_y_rot, start_z_rot, end_z_rot,
                          start_scale, end_scale,
                          trans_random, rot_random, scale_random, seed,
+                         random_min_x_trans, random_max_x_trans, random_min_y_trans, random_max_y_trans, random_min_z_trans, random_max_z_trans,
+                         random_min_x_rot, random_max_x_rot, random_min_y_rot, random_max_y_rot, random_min_z_rot, random_max_z_rot,
+                         random_min_scale, random_max_scale,
                          created_shapes):
 
     #En utilisant le chunk de control Z, on active toutes nos fonctionnalités
@@ -91,18 +101,18 @@ def make_array_in_a_line(x_count, y_count, z_count,
             for yIdx in range(y_count):
                 for xIdx in range(x_count):
                     copy = cmds.duplicate(source)[0]
-                    cmds.move(x_offset * xIdx + (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_x_trans) + (len(created_shapes) / (total_iterations - 1) * end_x_trans)),
-                              y_offset * yIdx + (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_y_trans) + (len(created_shapes) / (total_iterations - 1) * end_y_trans)),
-                              z_offset * zIdx + (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_z_trans) + (len(created_shapes) / (total_iterations - 1) * end_z_trans)),
+                    cmds.move(x_offset * xIdx + (random.uniform(random_min_x_trans, random_max_x_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_x_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_x_trans)),
+                              y_offset * yIdx + (random.uniform(random_min_y_trans, random_max_y_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_y_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_y_trans)),
+                              z_offset * zIdx + (random.uniform(random_min_z_trans, random_max_z_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_z_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_z_trans)),
                               copy, relative = True)
-                    cmds.rotate((random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_x_rot) + (len(created_shapes) / (total_iterations - 1) * end_x_rot)),
-                                (random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_y_rot) + (len(created_shapes) / (total_iterations - 1) * end_y_rot)),
-                                (random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_z_rot) + (len(created_shapes) / (total_iterations - 1) * end_z_rot)),
+                    cmds.rotate((random.uniform(random_min_x_rot, random_max_x_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_x_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_x_rot)),
+                                (random.uniform(random_min_y_rot, random_max_y_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_y_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_y_rot)),
+                                (random.uniform(random_min_z_rot, random_max_z_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_z_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_z_rot)),
                                 copy, relative = True)
-                    random_scale = (random.uniform(-0.5, 0.5) * scale_random / 100) + 1
-                    cmds.scale(random_scale * (((1 - (len(created_shapes) / (total_iterations - 1))) * start_scale) + (len(created_shapes) / (total_iterations - 1) * end_scale)),
-                               random_scale * (((1 - (len(created_shapes) / (total_iterations - 1))) * start_scale) + (len(created_shapes) / (total_iterations - 1) * end_scale)),
-                               random_scale * (((1 - (len(created_shapes) / (total_iterations - 1))) * start_scale) + (len(created_shapes) / (total_iterations - 1) * end_scale)),
+                    random_scale = (random.uniform(random_min_scale - 1, random_max_scale - 1) * scale_random / 100) + 1
+                    cmds.scale(random_scale * (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_scale) + (len(created_shapes) / max((total_iterations - 1), 1) * end_scale)),
+                               random_scale * (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_scale) + (len(created_shapes) / max((total_iterations - 1), 1) * end_scale)),
+                               random_scale * (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_scale) + (len(created_shapes) / max((total_iterations - 1), 1) * end_scale)),
                                copy, relative = True)
                     created_shapes.append(copy)
 
@@ -116,6 +126,9 @@ def make_array_in_circle(r_count, y_count,
                          start_x_rot, end_x_rot, start_y_rot, end_y_rot, start_z_rot, end_z_rot,
                          start_scale, end_scale,
                          trans_random, rot_random, scale_random, seed,
+                         random_min_x_trans, random_max_x_trans, random_min_y_trans, random_max_y_trans, random_min_z_trans, random_max_z_trans,
+                         random_min_x_rot, random_max_x_rot, random_min_y_rot, random_max_y_rot, random_min_z_rot, random_max_z_rot,
+                         random_min_scale, random_max_scale,
                          created_shapes):
 
     #En utilisant le chunk de control Z, on active toutes nos fonctionnalités
@@ -143,16 +156,16 @@ def make_array_in_circle(r_count, y_count,
         for yIdx in range(y_count):
             for rIdx in range(r_count):
                 copy = cmds.duplicate(source)[0]
-                cmds.move(center_distance + (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_x_trans) + (len(created_shapes) / (total_iterations - 1) * end_x_trans)),
-                          y_offset * yIdx + (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_y_trans) + (len(created_shapes) / (total_iterations - 1) * end_y_trans)),
-                          (random.uniform(-0.5, 0.5) * trans_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_z_trans) + (len(created_shapes) / (total_iterations - 1) * end_z_trans)),
+                cmds.move(center_distance + (random.uniform(random_min_x_trans, random_max_x_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_x_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_x_trans)),
+                          y_offset * yIdx + (random.uniform(random_min_y_trans, random_max_y_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_y_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_y_trans)),
+                          (random.uniform(random_min_z_trans, random_max_z_trans) * trans_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_z_trans) + (len(created_shapes) / max((total_iterations - 1), 1) * end_z_trans)),
                           copy, relative = True)
-                cmds.rotate((random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_x_rot) + (len(created_shapes) / (total_iterations - 1) * end_x_rot)),
-                            (random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_y_rot) + (len(created_shapes) / (total_iterations - 1) * end_y_rot)),
-                            (random.uniform(-180, 180) * rot_random / 100) + (((1 - (len(created_shapes) / (total_iterations - 1))) * start_z_rot) + (len(created_shapes) / (total_iterations - 1) * end_z_rot)),
+                cmds.rotate((random.uniform(random_min_x_rot, random_max_x_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_x_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_x_rot)),
+                            (random.uniform(random_min_y_rot, random_max_y_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_y_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_y_rot)),
+                            (random.uniform(random_min_z_rot, random_max_z_rot) * rot_random / 100) + (((1 - (len(created_shapes) / max((total_iterations - 1), 1))) * start_z_rot) + (len(created_shapes) / max((total_iterations - 1), 1) * end_z_rot)),
                             copy, relative = True)
                 cmds.rotate(0, (360 * rIdx / r_count) + (r_offset * yIdx), 0, copy, pivot = circle_pivot, relative = True)
-                random_scale = (random.uniform(-0.5, 0.5) * scale_random / 100) + 1
+                random_scale = (random.uniform(random_min_scale - 1, random_max_scale - 1) * scale_random / 100) + 1
                 cmds.scale(random_scale * (((1 - (len(created_shapes) / total_iterations)) * start_scale) + (len(created_shapes) / total_iterations * end_scale)),
                            random_scale * (((1 - (len(created_shapes) / total_iterations)) * start_scale) + (len(created_shapes) / total_iterations * end_scale)),
                            random_scale * (((1 - (len(created_shapes) / total_iterations)) * start_scale) + (len(created_shapes) / total_iterations * end_scale)),

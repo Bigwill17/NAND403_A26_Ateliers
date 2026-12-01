@@ -40,15 +40,13 @@ class BlenderModifiersInMayaUi(QWidget):
         #Initialisation de mon message board avec le contructeur de base
         super().__init__(maya_main_window())
         self.setWindowFlags(Qt.Window)
-        self.setWindowTitle("Blender Modifiers In Maya")
+        self.setWindowTitle("Array Maker")
         self.setMinimumWidth(500)
         self.created_shapes = []
         self.merged_result = []
         self.create_ui()
 
-    def go_to_line_array_ui(self):
-        self.array_stackedwidget.setCurrentIndex(0)
-        self.line_array_combobox.setCurrentIndex(0)
+    def select_array(self):
         array.select_array(self.line_array_combobox.currentIndex(),
                            self.line_x_count_spin.value(),
                            self.line_y_count_spin.value(),
@@ -93,156 +91,34 @@ class BlenderModifiersInMayaUi(QWidget):
                            self.rot_random_slider.value(),
                            self.scale_random_slider.value(),
                            self.seed_spinbox.value(),
+                           self.random_min_x_trans_spin.value(),
+                           self.random_max_x_trans_spin.value(),
+                           self.random_min_y_trans_spin.value(),
+                           self.random_max_y_trans_spin.value(),
+                           self.random_min_z_trans_spin.value(),
+                           self.random_max_z_trans_spin.value(),
+                           self.random_min_x_rot_spin.value(),
+                           self.random_max_x_rot_spin.value(),
+                           self.random_min_y_rot_spin.value(),
+                           self.random_max_y_rot_spin.value(),
+                           self.random_min_z_rot_spin.value(),
+                           self.random_max_z_rot_spin.value(),
+                           self.random_min_scale_spin.value(),
+                           self.random_max_scale_spin.value(),
                            self.created_shapes)
+
+    def go_to_line_array_ui(self):
+        self.array_stackedwidget.setCurrentIndex(0)
+        self.line_array_combobox.setCurrentIndex(0)
+        self.select_array()
 
     def go_to_circle_array_ui(self):
         self.array_stackedwidget.setCurrentIndex(1)
         self.circle_array_combobox.setCurrentIndex(1)
-        array.select_array(self.line_array_combobox.currentIndex(),
-                           self.line_x_count_spin.value(),
-                           self.line_y_count_spin.value(),
-                           self.line_z_count_spin.value(),
-                           self.line_x_offset_spin.value(),
-                           self.line_y_offset_spin.value(),
-                           self.line_z_offset_spin.value(),
-                           self.line_start_x_trans_spin.value(),
-                           self.line_end_x_trans_spin.value(),
-                           self.line_start_y_trans_spin.value(),
-                           self.line_end_y_trans_spin.value(),
-                           self.line_start_z_trans_spin.value(),
-                           self.line_end_z_trans_spin.value(),
-                           self.line_start_x_rot_spin.value(),
-                           self.line_end_x_rot_spin.value(),
-                           self.line_start_y_rot_spin.value(),
-                           self.line_end_y_rot_spin.value(),
-                           self.line_start_z_rot_spin.value(),
-                           self.line_end_z_rot_spin.value(),
-                           self.line_start_scale_spin.value(),
-                           self.line_end_scale_spin.value(),
-                           self.circle_r_count_spin.value(),
-                           self.circle_y_count_spin.value(),
-                           self.circle_center_distance_spin.value(),
-                           self.circle_r_offset_spin.value(),
-                           self.circle_y_offset_spin.value(),
-                           self.circle_start_x_trans_spin.value(),
-                           self.circle_end_x_trans_spin.value(),
-                           self.circle_start_y_trans_spin.value(),
-                           self.circle_end_y_trans_spin.value(),
-                           self.circle_start_z_trans_spin.value(),
-                           self.circle_end_z_trans_spin.value(),
-                           self.circle_start_x_rot_spin.value(),
-                           self.circle_end_x_rot_spin.value(),
-                           self.circle_start_y_rot_spin.value(),
-                           self.circle_end_y_rot_spin.value(),
-                           self.circle_start_z_rot_spin.value(),
-                           self.circle_end_z_rot_spin.value(),
-                           self.circle_start_scale_spin.value(),
-                           self.circle_end_scale_spin.value(),
-                           self.trans_random_slider.value(),
-                           self.rot_random_slider.value(),
-                           self.scale_random_slider.value(),
-                           self.seed_spinbox.value(),
-                           self.created_shapes)
+        self.select_array()
 
     def connect_to_select_array(self, this_widget):
-        this_widget.valueChanged.connect(lambda : array.select_array(self.line_array_combobox.currentIndex(),
-                                                                     self.line_x_count_spin.value(),
-                                                                     self.line_y_count_spin.value(),
-                                                                     self.line_z_count_spin.value(),
-                                                                     self.line_x_offset_spin.value(),
-                                                                     self.line_y_offset_spin.value(),
-                                                                     self.line_z_offset_spin.value(),
-                                                                     self.line_start_x_trans_spin.value(),
-                                                                     self.line_end_x_trans_spin.value(),
-                                                                     self.line_start_y_trans_spin.value(),
-                                                                     self.line_end_y_trans_spin.value(),
-                                                                     self.line_start_z_trans_spin.value(),
-                                                                     self.line_end_z_trans_spin.value(),
-                                                                     self.line_start_x_rot_spin.value(),
-                                                                     self.line_end_x_rot_spin.value(),
-                                                                     self.line_start_y_rot_spin.value(),
-                                                                     self.line_end_y_rot_spin.value(),
-                                                                     self.line_start_z_rot_spin.value(),
-                                                                     self.line_end_z_rot_spin.value(),
-                                                                     self.line_start_scale_spin.value(),
-                                                                     self.line_end_scale_spin.value(),
-                                                                     self.circle_r_count_spin.value(),
-                                                                     self.circle_y_count_spin.value(),
-                                                                     self.circle_center_distance_spin.value(),
-                                                                     self.circle_r_offset_spin.value(),
-                                                                     self.circle_y_offset_spin.value(),
-                                                                     self.circle_start_x_trans_spin.value(),
-                                                                     self.circle_end_x_trans_spin.value(),
-                                                                     self.circle_start_y_trans_spin.value(),
-                                                                     self.circle_end_y_trans_spin.value(),
-                                                                     self.circle_start_z_trans_spin.value(),
-                                                                     self.circle_end_z_trans_spin.value(),
-                                                                     self.circle_start_x_rot_spin.value(),
-                                                                     self.circle_end_x_rot_spin.value(),
-                                                                     self.circle_start_y_rot_spin.value(),
-                                                                     self.circle_end_y_rot_spin.value(),
-                                                                     self.circle_start_z_rot_spin.value(),
-                                                                     self.circle_end_z_rot_spin.value(),
-                                                                     self.circle_start_scale_spin.value(),
-                                                                     self.circle_end_scale_spin.value(),
-                                                                     self.trans_random_slider.value(),
-                                                                     self.rot_random_slider.value(),
-                                                                     self.scale_random_slider.value(),
-                                                                     self.seed_spinbox.value(),
-                                                                     self.created_shapes))
-
-    # def connect_to_line_array(self, this_widget):
-    #     this_widget.valueChanged.connect(lambda : array.make_array_in_a_line(self.line_x_count_spin.value(),
-    #                                                                          self.line_y_count_spin.value(),
-    #                                                                          self.line_z_count_spin.value(),
-    #                                                                          self.line_x_offset_spin.value(),
-    #                                                                          self.line_y_offset_spin.value(),
-    #                                                                          self.line_z_offset_spin.value(),
-    #                                                                          self.line_start_x_trans_spin.value(),
-    #                                                                          self.line_end_x_trans_spin.value(),
-    #                                                                          self.line_start_y_trans_spin.value(),
-    #                                                                          self.line_end_y_trans_spin.value(),
-    #                                                                          self.line_start_z_trans_spin.value(),
-    #                                                                          self.line_end_z_trans_spin.value(),
-    #                                                                          self.line_start_x_rot_spin.value(),
-    #                                                                          self.line_end_x_rot_spin.value(),
-    #                                                                          self.line_start_y_rot_spin.value(),
-    #                                                                          self.line_end_y_rot_spin.value(),
-    #                                                                          self.line_start_z_rot_spin.value(),
-    #                                                                          self.line_end_z_rot_spin.value(),
-    #                                                                          self.line_start_scale_spin.value(),
-    #                                                                          self.line_end_scale_spin.value(),
-    #                                                                          self.trans_random_slider.value(),
-    #                                                                          self.rot_random_slider.value(),
-    #                                                                          self.scale_random_slider.value(),
-    #                                                                          self.seed_spinbox.value(),
-    #                                                                          self.created_shapes))
-
-    # def connect_to_circle_array(self, this_widget):
-    #     this_widget.valueChanged.connect(lambda : array.make_array_in_circle(self.circle_r_count_spin.value(),
-    #                                                                          self.circle_y_count_spin.value(),
-    #                                                                          self.circle_center_distance_spin.value(),
-    #                                                                          self.circle_r_offset_spin.value(),
-    #                                                                          self.circle_y_offset_spin.value(),
-    #                                                                          self.circle_start_x_trans_spin.value(),
-    #                                                                          self.circle_end_x_trans_spin.value(),
-    #                                                                          self.circle_start_y_trans_spin.value(),
-    #                                                                          self.circle_end_y_trans_spin.value(),
-    #                                                                          self.circle_start_z_trans_spin.value(),
-    #                                                                          self.circle_end_z_trans_spin.value(),
-    #                                                                          self.circle_start_x_rot_spin.value(),
-    #                                                                          self.circle_end_x_rot_spin.value(),
-    #                                                                          self.circle_start_y_rot_spin.value(),
-    #                                                                          self.circle_end_y_rot_spin.value(),
-    #                                                                          self.circle_start_z_rot_spin.value(),
-    #                                                                          self.circle_end_z_rot_spin.value(),
-    #                                                                          self.circle_start_scale_spin.value(),
-    #                                                                          self.circle_end_scale_spin.value(),
-    #                                                                          self.trans_random_slider.value(),
-    #                                                                          self.rot_random_slider.value(),
-    #                                                                          self.scale_random_slider.value(),
-    #                                                                          self.seed_spinbox.value(),
-    #                                                                          self.created_shapes))
+        this_widget.valueChanged.connect(self.select_array)
 
     def update_sliders(self, trans_slider, rot_slider, scale_slider, uniform_slider):
         trans_slider.setValue(uniform_slider.value())
@@ -412,44 +288,6 @@ class BlenderModifiersInMayaUi(QWidget):
 
         #On crée la box dans laquelle se trouve les offsets
         self.line_offsets_groupbox = self.create_groupbox("Offsets", self.line_offsets_gridlayout, line_array_groupbox_list)
-
-
-        #Ajout du groupbox avec les options de randomness
-        #----------------------------------------------------------------------------------------------------
-        
-        # #On crée le layout qui contiendra le groupbox du randomness
-        # self.line_random_gridlayout = QGridLayout()
-
-        # #On crée le slider pour la randomness de translation
-        # self.line_trans_random_label = self.create_label("Random Translation", self.line_random_gridlayout, 0, 0)
-        # self.line_trans_random_slider = self.create_line_slider(0, 100, self.line_random_gridlayout, 0, 1)
-        # self.connect_to_line_array(self.line_trans_random_slider)
-
-        # #On crée le slider pour la randomness de rotation
-        # self.line_rot_random_label = self.create_label("Random Rotation", self.line_random_gridlayout, 1, 0)
-        # self.line_rot_random_slider = self.create_line_slider(0, 100, self.line_random_gridlayout, 1, 1)
-        # self.connect_to_line_array(self.line_rot_random_slider)
-
-        # #On crée le slider pour la randomness de scale
-        # self.line_scale_random_label = self.create_label("Random Scale", self.line_random_gridlayout, 2, 0)
-        # self.line_scale_random_slider = self.create_line_slider(0, 100, self.line_random_gridlayout, 2, 1)
-        # self.connect_to_line_array(self.line_scale_random_slider)
-
-        # #On crée le slider pour la uniform randomness
-        # self.line_uniform_random_label = self.create_label("Uniform Random", self.line_random_gridlayout, 3, 0)
-        # self.line_uniform_random_slider = self.create_uniform_slider(0, 100, self.line_random_gridlayout, 3, 1)
-        # self.line_uniform_random_slider.valueChanged.connect(lambda : self.update_sliders(self.line_trans_random_slider,
-        #                                                                                   self.line_rot_random_slider,
-        #                                                                                   self.line_scale_random_slider,
-        #                                                                                   self.line_uniform_random_slider))
-
-        # #On crée la spinbox avec la seed pour la randomness
-        # self.line_seed_label = self.create_label("Seed", self.line_random_gridlayout, 4, 0)
-        # self.line_seed_spinbox = self.create_line_spinbox(0, 999, self.line_random_gridlayout, 4, 1)
-        # self.connect_to_line_array(self.line_seed_spinbox)
-
-        # #On crée la box dans laquelle se trouve l'option de randmoness
-        # self.line_random_groupbox = self.create_groupbox("Randomness", self.line_random_gridlayout, line_array_groupbox_list)
 
 
         #Ajout de configurations start/end pour la translation du line array
@@ -647,44 +485,6 @@ class BlenderModifiersInMayaUi(QWidget):
 
         #On crée la box dans laquelle se trouve les offsets
         self.circle_offset_groupbox = self.create_groupbox("Offsets", self.circle_offset_gridlayout, circle_array_groupbox_list)
-
-
-        #Ajout du groupbox circle avec les options de randomness
-        #----------------------------------------------------------------------------------------------------
-        
-        # #On crée le layout qui contiendra le groupbox du randomness
-        # self.circle_random_gridlayout = QGridLayout()
-
-        # #On crée le slider pour la randomness de translation
-        # self.circle_trans_random_label = self.create_label("Random Translation", self.circle_random_gridlayout, 0, 0)
-        # self.circle_trans_random_slider = self.create_circle_slider(0, 100, self.circle_random_gridlayout, 0, 1)
-        # self.connect_to_circle_array(self.circle_trans_random_slider)
-
-        # #On crée le slider pour la randomness de rotation
-        # self.circle_rot_random_label = self.create_label("Random Rotation", self.circle_random_gridlayout, 1, 0)
-        # self.circle_rot_random_slider = self.create_circle_slider(0, 100, self.circle_random_gridlayout, 1, 1)
-        # self.connect_to_circle_array(self.circle_rot_random_slider)
-
-        # #On crée le slider pour la randomness de scale
-        # self.circle_scale_random_label = self.create_label("Random Scale", self.circle_random_gridlayout, 2, 0)
-        # self.circle_scale_random_slider = self.create_circle_slider(0, 100, self.circle_random_gridlayout, 2, 1)
-        # self.connect_to_circle_array(self.circle_scale_random_slider)
-
-        # #On crée le slider pour la uniform randmoness
-        # self.circle_uniform_random_label = self.create_label("Uniform Random", self.circle_random_gridlayout, 3, 0)
-        # self.circle_uniform_random_slider = self.create_uniform_slider(0, 100, self.circle_random_gridlayout, 3, 1)
-        # self.circle_uniform_random_slider.valueChanged.connect(lambda : self.update_sliders(self.circle_trans_random_slider,
-        #                                                                                   self.circle_rot_random_slider,
-        #                                                                                   self.circle_scale_random_slider,
-        #                                                                                   self.circle_uniform_random_slider))
-
-        # #On crée la spinbox avec la seed pour la randomness
-        # self.circle_seed_label = self.create_label("Seed", self.circle_random_gridlayout, 4, 0)
-        # self.circle_seed_spinbox = self.create_circle_spinbox(0, 999, self.circle_random_gridlayout, 4, 1)
-        # self.connect_to_circle_array(self.circle_seed_spinbox)
-
-        # #On crée la box dans laquelle se trouve l'option de randomness
-        # self.circle_random_groupbox = self.create_groupbox("Randomness", self.circle_random_gridlayout, circle_array_groupbox_list)
 
 
         #Ajout de configurations start/end pour la translation du circle array
