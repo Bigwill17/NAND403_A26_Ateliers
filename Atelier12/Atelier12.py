@@ -1,3 +1,4 @@
+import json
 from maya import cmds
 import maya.OpenMayaUI as omui
 from shiboken6 import wrapInstance
@@ -8,6 +9,9 @@ from PySide6.QtWidgets import (
 )
 
 TASKS = []
+DEFAULT_TASKS = []
+NODE = "tasks_node"
+ATTR = "tasks"
 
 def load_tasks():
     return list(TASKS)
@@ -25,9 +29,19 @@ class TodoList(QWidget):
         super().__init__(maya_main_window())
         self.setWindowFlags(Qt.Window)
         self.setWindowTitle("To-doer")
-        self.tasks = load_tasks()
+        # self.tasks = load_tasks()
+        self.tasks = self.read_tasks()
         self.build_ui()
         self.refresh_list()
+
+    #On lit les tasks gardées en mémoire, s'il y en a déjà, et on les renvoit
+    def read_tasks(self):
+        if cmds.objExists(NODE):
+            self.tasks_string = cmds.getAttr(f"{NODE}.{ATTR}")
+            if self.tasks_string != None:
+                self.tasks_array = json.loads(self.tasks_string)
+                return self.tasks_array
+        return DEFAULT_TASKS
 
     def build_ui(self):
         main_layout = QVBoxLayout(self)
@@ -70,6 +84,16 @@ class TodoList(QWidget):
             self.list_widget.addItem(item)
         self.list_widget.blockSignals(False)
 
+    #On garde en mémoire les tasks dans notre NODE
+    def remember_tasks(self):
+        if not cmds.objExists(NODE):
+            cmds.createNode("network", name = NODE)
+            cmds.addAttr(NODE, longName = ATTR, dataType = "string")
+
+        #La fonction json.dumps permet de transformer notre self.tasks en string sans avoir à décomposer nos éléments et de les raboutter ensemble
+        self.tasks_string = json.dumps(self.tasks)
+        cmds.setAttr(f"{NODE}.{ATTR}", self.tasks_string, type = "string")
+
     def add_task(self, tasks, text):
         text = text.strip()
         if not text:
@@ -83,6 +107,7 @@ class TodoList(QWidget):
             save_tasks(self.tasks)
             self.task_edit.clear()
             self.refresh_list()
+            self.remember_tasks()
 
     def on_delete(self):
         row = self.list_widget.currentRow()
@@ -91,11 +116,13 @@ class TodoList(QWidget):
         del self.tasks[row]
         save_tasks(self.tasks)
         self.refresh_list()
+        self.remember_tasks()
 
     def on_item_changed(self, item):
         row = self.list_widget.row(item)
         self.tasks[row]["done"] = item.checkState() == Qt.Checked
         save_tasks(self.tasks)
+        self.remember_tasks()
 
 def show_tool():
     global todo_window
