@@ -8,7 +8,7 @@ absolute_folder_path = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(absolute_folder_path)
 
 #On importe le fichier du ui
-import WilliamLabine_TP4_ui as ui
+import my_ui as ui
 
 #On reload le fichier ui pour que Maya ne perde pas la tête
 import importlib

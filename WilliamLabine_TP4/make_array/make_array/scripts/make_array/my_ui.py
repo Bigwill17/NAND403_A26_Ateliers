@@ -29,7 +29,7 @@ absolute_folder_path = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(absolute_folder_path)
 
 #On importe le fichier qui fait les arrays
-import WilliamLabine_TP4_array as array
+import my_array as array
 
 #On reload le fichier array pour que Maya ne perde pas la tête
 import importlib
@@ -50,6 +50,9 @@ class ArrayMakerUi(QWidget):
 
         #Création du widget Array Maker
         self.create_ui()
+
+    def import_suzanne(self):
+        array.import_suzanne()
 
     #Fonction unique qui redirige tous les paramètres d'entrée dans la fonction du fichier array
     #Je l'ai une fois ici, et c'est acheminé là où il faut automatiquement
