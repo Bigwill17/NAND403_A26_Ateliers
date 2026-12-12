@@ -97,3 +97,4 @@ def delete_animation_keys():
 
     #On efface toutes les clés d'animation des objets sélectionnés
     cmds.cutKey(clear = True)
+# correction
