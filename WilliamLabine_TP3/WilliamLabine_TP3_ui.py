@@ -159,3 +159,4 @@ class RandomAnimationUI(QWidget):
 
         self.layout.addWidget(generate_button)
         self.layout.addWidget(delete_keys_button)
+# correction
